@@ -139,9 +139,9 @@ def write_lt(lines: list[str], jump_counter: int):
         "    M=M-1",
         "    A=M",
         "    D=M-D",    # Pop + sub: D = (x = Memory[A]) - y
-       f"@ISLT_{jump_counter}",
+       f"    @ISLT_{jump_counter}",
         "    D;JLT",    # jump if D<0
-       f"@ISNOTLT_{jump_counter}",
+       f"    @ISNOTLT_{jump_counter}",
         "    0;JMP",    # if we didn't jump then D != 0
        f"(ISLT_{jump_counter})",
         "    D=-1",     # D=True
