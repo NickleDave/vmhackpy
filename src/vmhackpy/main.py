@@ -12,6 +12,11 @@ def main():
         type=pathlib.Path,
         help="Source of VM code, either a .vm file or a directory containing .vm files"
     )
+    parser.add_argument(
+        "--write-init",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+    )
     args: argparse.Namespace = parser.parse_args()
 
     source = pathlib.Path(args.source)
@@ -29,7 +34,8 @@ def main():
 
     writer = CodeWriter()
     writer.set_filename(output_path)
-    writer.write_init()
+    if args.write_init:
+        writer.write_init()
 
     for vm_file in vm_files:
         parser = Parser(vm_file)
